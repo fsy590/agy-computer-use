@@ -1,0 +1,15 @@
+{
+  "name": "agy-computer-use",
+  "displayName": "电脑操控 (Desktop + Playwright)",
+  "version": "0.9.4",
+  "description": "Windows 原生桌面操控（UI Automation 无障碍树与原生过滤、Set-of-Marks 编号截屏、后台/系统键鼠、不抢焦点可视化小圆点与 DWM 画中画实时预览小窗、全局连按两下 Esc 物理急停）与隔离式 Playwright 浏览器操控，内置应用授权、域名白名单、人工接管暂停与审计日志。",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "ff & Gemineko (adapted from DeepSeek Harness MIT)"
+  },
+  "suggestedPrompts": [
+    "检查电脑操控插件状态并列出当前运行中的桌面窗口",
+    "用 Playwright 隔离浏览器打开指定页面并提取交互元素",
+    "在获得授权后帮我操作本地桌面软件完成指定步骤"
+  ]
+}

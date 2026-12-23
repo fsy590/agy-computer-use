@@ -1,0 +1,18 @@
+{
+  "name": "agy-computer-use",
+  "version": "0.9.4",
+  "private": true,
+  "type": "module",
+  "description": "Antigravity Computer Use plugin (Windows native UIA/Win32 driver + non-activating WPF visual overlay inspired by DeepSeek Harness dsh-v0.3.0-rc.4 MIT + isolated Playwright browser driver).",
+  "license": "MIT",
+  "scripts": {
+    "build:native": "powershell -NoProfile -ExecutionPolicy Bypass -File ./native/build-native.ps1",
+    "build:overlay": "powershell -NoProfile -ExecutionPolicy Bypass -File ./native/overlay/build-pointer.ps1",
+    "start": "node ./dist/mcp-server.mjs",
+    "test": "node ./tests/e2e.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "playwright-core": "^1.52.0"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "agy_cua": {
+      "command": "C:/Program Files/nodejs/node.exe",
+      "args": [
+        "${PLUGIN_ROOT}/dist/mcp-server.mjs",
+        "--data-dir=${PLUGIN_DATA}"
+      ],
+      "tools": {
+        "cua_status": { "eager": true },
+        "cua_guard": { "eager": true },
+        "desktop_apps": { "eager": true },
+        "desktop_observe": { "eager": true },
+        "desktop_act": { "eager": true },
+        "browser_session": { "eager": true },
+        "browser_observe": { "eager": true },
+        "browser_act": { "eager": true }
+      }
+    }
+  }
+}

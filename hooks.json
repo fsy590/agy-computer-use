@@ -1,0 +1,11 @@
+{
+  "agy-computer-use": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./hooks/stop-preview.mjs",
+        "timeout": 5
+      }
+    ]
+  }
+}

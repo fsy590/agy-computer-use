@@ -1,0 +1,10 @@
+node_modules/
+
+# Built native binaries (rebuilt via npm run build:native / build:overlay)
+dist/bin/*.exe
+dist/bin/*.pdb
+
+# Logs and OS junk
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="screenGrad" x1="16" y1="20" x2="112" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="cursorGrad" x1="68" y1="54" x2="104" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+  <!-- Monitor frame with ~10% margin -->
+  <rect x="14" y="18" width="100" height="72" rx="14" fill="#0F172A" stroke="url(#screenGrad)" stroke-width="5"/>
+  <!-- Top window bar dots -->
+  <circle cx="28" cy="31" r="3.5" fill="#F43F5E"/>
+  <circle cx="40" cy="31" r="3.5" fill="#FBBF24"/>
+  <circle cx="52" cy="31" r="3.5" fill="#34D399"/>
+  <!-- UIA tree lines inside screen -->
+  <rect x="26" y="45" width="38" height="7" rx="3.5" fill="#38BDF8" opacity="0.9"/>
+  <rect x="34" y="58" width="28" height="6" rx="3" fill="#818CF8" opacity="0.85"/>
+  <rect x="34" y="70" width="22" height="6" rx="3" fill="#C084FC" opacity="0.8"/>
+  <!-- Stand -->
+  <path d="M48 90 L44 106 H84 L80 90" fill="#1E293B" stroke="url(#screenGrad)" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Pointer arrow -->
+  <path d="M74 48 L108 72 L92 77 L99 95 L89 99 L82 81 L71 91 Z" fill="url(#cursorGrad)" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>
