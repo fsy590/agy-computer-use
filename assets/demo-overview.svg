@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-label="agy-computer-use zero-focus-steal background automation with DWM Picture-in-Picture live preview">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="900" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="pipHeaderGrad" x1="520" y1="204" x2="854" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <filter id="glowBlue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="pipShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <style><![CDATA[
+      text { font-family: system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif; }
+      .mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; }
+      @keyframes cursorCaret {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes dotPath {
+        0%, 12%   { transform: translate(620px, 314px); }
+        20%, 54%  { transform: translate(648px, 314px); }
+        66%, 84%  { transform: translate(786px, 376px); }
+        92%, 100% { transform: translate(620px, 314px); }
+      }
+      @keyframes ringPulse {
+        0%, 100% { transform: scale(1); opacity: 0.75; }
+        50%      { transform: scale(1.45); opacity: 0.18; }
+      }
+      @keyframes clickRipple {
+        0%, 66%  { r: 6; opacity: 0; }
+        70%      { r: 8; opacity: 0.9; }
+        82%      { r: 24; opacity: 0; }
+        100%     { r: 6; opacity: 0; }
+      }
+      @keyframes typedReveal {
+        0%, 18%  { width: 0px; }
+        46%, 86% { width: 178px; }
+        95%, 100% { width: 0px; }
+      }
+      @keyframes badgeType {
+        0%, 58%  { opacity: 1; }
+        62%, 94% { opacity: 0; }
+        98%, 100% { opacity: 1; }
+      }
+      @keyframes badgeClick {
+        0%, 60%  { opacity: 0; }
+        64%, 88% { opacity: 1; }
+        94%, 100% { opacity: 0; }
+      }
+      @keyframes btnActive {
+        0%, 66%  { fill: #2563EB; }
+        70%, 82% { fill: #38BDF8; }
+        88%, 100% { fill: #2563EB; }
+      }
+      @keyframes statusPulse {
+        0%, 100% { opacity: 1; }
+        50%      { opacity: 0.45; }
+      }
+      .caret { animation: cursorCaret 1.05s infinite; }
+      .dot-mover { animation: dotPath 6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+      .ring-pulse { animation: ringPulse 1.8s ease-in-out infinite; transform-origin: 0px 0px; }
+      .click-ripple { animation: clickRipple 6s ease-out infinite; }
+      .typed-clip { animation: typedReveal 6s steps(18, end) infinite; }
+      .badge-type { animation: badgeType 6s linear infinite; }
+      .badge-click { animation: badgeClick 6s linear infinite; }
+      .send-btn { animation: btnActive 6s ease-in-out infinite; }
+      .live-dot { animation: statusPulse 1.6s ease-in-out infinite; }
+    ]]></style>
+    <clipPath id="typingClip">
+      <rect class="typed-clip" x="556" y="302" width="178" height="24"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="4" y="4" width="892" height="512" rx="18" fill="url(#bgGrad)" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Main User Foreground Window (Antigravity / User Workspace - Completely Untouched) -->
+  <rect x="24" y="24" width="852" height="432" rx="12" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+  <!-- Foreground Titlebar -->
+  <path d="M24 36 A12 12 0 0 1 36 24 H864 A12 12 0 0 1 876 36 V58 H24 Z" fill="#1E293B"/>
+  <circle cx="44" cy="41" r="5" fill="#F43F5E"/>
+  <circle cx="62" cy="41" r="5" fill="#FBBF24"/>
+  <circle cx="80" cy="41" r="5" fill="#34D399"/>
+  <text x="102" y="45" fill="#E2E8F0" font-size="13" font-weight="600">User Active Window — Foreground Focus 100% Untouched</text>
+  <rect x="652" y="31" width="208" height="20" rx="10" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+  <circle cx="666" cy="41" r="4" fill="#34D399"/>
+  <text x="676" y="45" fill="#A7F3D0" font-size="11" font-weight="600">Your Mouse &amp; Focus Are Free</text>
+
+  <!-- Left Explorer Panel inside User Window -->
+  <rect x="24" y="58" width="176" height="398" fill="#0B1324"/>
+  <line x1="200" y1="58" x2="200" y2="456" stroke="#1E293B" stroke-width="1"/>
+  <text x="40" y="84" fill="#64748B" font-size="11" font-weight="700" letter-spacing="1">WORKSPACE</text>
+  <text x="40" y="110" fill="#94A3B8" font-size="12" class="mono">src/</text>
+  <text x="52" y="132" fill="#38BDF8" font-size="12" class="mono">windows-driver.mjs</text>
+  <text x="52" y="154" fill="#94A3B8" font-size="12" class="mono">browser-driver.mjs</text>
+  <text x="52" y="176" fill="#94A3B8" font-size="12" class="mono">pointer.mjs</text>
+  <text x="52" y="198" fill="#94A3B8" font-size="12" class="mono">guard.mjs</text>
+  <text x="40" y="226" fill="#94A3B8" font-size="12" class="mono">native/</text>
+  <text x="52" y="248" fill="#A5B4FC" font-size="12" class="mono">CuaWindowsHelper.cs</text>
+  <text x="52" y="270" fill="#C4B5FD" font-size="12" class="mono">PreviewWindow.cs</text>
+
+  <!-- Main Code Editor Content -->
+  <text x="224" y="90" fill="#38BDF8" font-size="14" font-weight="700">agy-computer-use v0.9.4</text>
+  <text x="224" y="112" fill="#94A3B8" font-size="12">Keep coding, browsing, or gaming while AI automates background Windows apps.</text>
+
+  <!-- Feature Pills -->
+  <rect x="224" y="130" width="144" height="26" rx="13" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1"/>
+  <text x="296" y="147" fill="#E0F2FE" font-size="11" font-weight="600" text-anchor="middle">L4 Zero Focus Steal</text>
+
+  <rect x="378" y="130" width="152" height="26" rx="13" fill="#312E81" stroke="#818CF8" stroke-width="1"/>
+  <text x="454" y="147" fill="#E0E7FF" font-size="11" font-weight="600" text-anchor="middle">DWM Live PiP Preview</text>
+
+  <rect x="540" y="130" width="166" height="26" rx="13" fill="#3B0764" stroke="#C084FC" stroke-width="1"/>
+  <text x="623" y="147" fill="#F3E8FF" font-size="11" font-weight="600" text-anchor="middle">100% Occluded Typing</text>
+
+  <rect x="716" y="130" width="140" height="26" rx="13" fill="#4C0519" stroke="#FB7185" stroke-width="1"/>
+  <text x="786" y="147" fill="#FFE4E6" font-size="11" font-weight="600" text-anchor="middle">Double-Esc Stop</text>
+
+  <!-- Fake Code Lines Showing User Continuing to Work -->
+  <rect x="224" y="176" width="272" height="256" rx="10" fill="#0B1324" stroke="#1E293B" stroke-width="1"/>
+  <text x="240" y="202" fill="#64748B" font-size="11" class="mono">// You keep typing normally here:</text>
+  <text x="240" y="226" fill="#C084FC" font-size="12" class="mono">const</text>
+  <text x="282" y="226" fill="#E2E8F0" font-size="12" class="mono">status = await</text>
+  <text x="240" y="246" fill="#38BDF8" font-size="12" class="mono">  desktop_act({</text>
+  <text x="240" y="266" fill="#94A3B8" font-size="12" class="mono">    action: <tspan fill="#34D399">"set_value"</tspan>,</text>
+  <text x="240" y="286" fill="#94A3B8" font-size="12" class="mono">    useSystemInput: <tspan fill="#FBBF24">false</tspan>,</text>
+  <text x="240" y="306" fill="#94A3B8" font-size="12" class="mono">    pinBottom: <tspan fill="#FBBF24">true</tspan></text>
+  <text x="240" y="326" fill="#38BDF8" font-size="12" class="mono">  });</text>
+  <rect x="280" y="314" width="2" height="15" fill="#38BDF8" class="caret"/>
+
+  <!-- Guardrail Status Box inside editor -->
+  <rect x="240" y="352" width="240" height="64" rx="8" fill="#111827" stroke="#1E293B" stroke-width="1"/>
+  <text x="252" y="372" fill="#34D399" font-size="11" font-weight="700">✓ foregroundChanged: false</text>
+  <text x="252" y="390" fill="#94A3B8" font-size="11">✓ Target pinned to HWND_BOTTOM</text>
+  <text x="252" y="408" fill="#94A3B8" font-size="11">✓ Overlay excluded from screenshots</text>
+
+  <!-- Floating DWM Picture-in-Picture Live Preview Card -->
+  <g filter="url(#pipShadow)">
+    <rect x="520" y="204" width="334" height="236" rx="12" fill="#0F172A" stroke="url(#accentGrad)" stroke-width="2"/>
+    <!-- 30-DIP Non-Activating Draggable Header -->
+    <path d="M520 216 A12 12 0 0 1 532 204 H842 A12 12 0 0 1 854 216 V236 H520 Z" fill="url(#pipHeaderGrad)"/>
+    <circle cx="536" cy="220" r="4.5" fill="#34D399" class="live-dot"/>
+    <text x="548" y="224" fill="#F8FAFC" font-size="11.5" font-weight="700">DWM PiP · Target App (Background)</text>
+    <!-- Header Controls: S/M/L, 置底, × -->
+    <rect x="748" y="211" width="34" height="18" rx="4" fill="#1E293B" stroke="#475569" stroke-width="0.8"/>
+    <text x="765" y="223" fill="#CBD5E1" font-size="9.5" text-anchor="middle" font-weight="600">S/M/L</text>
+    <rect x="787" y="211" width="34" height="18" rx="4" fill="#1E293B" stroke="#475569" stroke-width="0.8"/>
+    <text x="804" y="223" fill="#CBD5E1" font-size="9.5" text-anchor="middle">置底</text>
+    <rect x="826" y="211" width="18" height="18" rx="4" fill="#1E293B" stroke="#475569" stroke-width="0.8"/>
+    <text x="835" y="224" fill="#CBD5E1" font-size="11" text-anchor="middle">×</text>
+
+    <!-- PiP Inner Background Target App Surface -->
+    <rect x="532" y="246" width="310" height="182" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+    <!-- Target App Top Bar -->
+    <rect x="532" y="246" width="310" height="24" rx="8" fill="#0F172A"/>
+    <text x="544" y="262" fill="#94A3B8" font-size="10.5">Edge / Electron App (100% Occluded Behind)</text>
+
+    <!-- Target Input Field -->
+    <rect x="548" y="294" width="278" height="40" rx="7" fill="#0B1120" stroke="#38BDF8" stroke-width="1.2"/>
+    <g clip-path="url(#typingClip)">
+      <text x="558" y="318" fill="#F8FAFC" font-size="12">后台不切屏自动输入成功 ✓</text>
+    </g>
+
+    <!-- Target Submit Button -->
+    <rect x="742" y="356" width="84" height="34" rx="7" class="send-btn"/>
+    <text x="784" y="377" fill="#FFFFFF" font-size="12" font-weight="600" text-anchor="middle">发送消息</text>
+
+    <!-- Target Status Note -->
+    <text x="550" y="374" fill="#94A3B8" font-size="10.5">UIA + WM_CHAR Batch</text>
+    <text x="550" y="390" fill="#64748B" font-size="10">Click-through · WDA Excluded</text>
+
+    <!-- Click Ripple at Send Button -->
+    <circle cx="786" cy="376" r="6" fill="none" stroke="#38BDF8" stroke-width="2" class="click-ripple"/>
+
+    <!-- Animated Glowing Blue Mini-Pointer + Breathing Ring + Frosted Pill Badge -->
+    <g class="dot-mover">
+      <circle cx="0" cy="0" r="11" fill="none" stroke="#38BDF8" stroke-width="2" class="ring-pulse"/>
+      <circle cx="0" cy="0" r="5.5" fill="#38BDF8" filter="url(#glowBlue)"/>
+      <circle cx="0" cy="0" r="2.2" fill="#FFFFFF"/>
+      <!-- Frosted Pill Badge: Typing -->
+      <g class="badge-type" transform="translate(12, -24)">
+        <rect x="0" y="0" width="98" height="22" rx="11" fill="#0F172A" fill-opacity="0.92" stroke="#38BDF8" stroke-width="1"/>
+        <text x="49" y="14.5" fill="#E0F2FE" font-size="10" font-weight="600" text-anchor="middle">输入 · 后台无焦点</text>
+      </g>
+      <!-- Frosted Pill Badge: Clicking -->
+      <g class="badge-click" transform="translate(-96, -34)">
+        <rect x="0" y="0" width="84" height="22" rx="11" fill="#0F172A" fill-opacity="0.92" stroke="#38BDF8" stroke-width="1"/>
+        <text x="42" y="14.5" fill="#E0F2FE" font-size="10" font-weight="600" text-anchor="middle">点击 · 发送消息</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Bottom Taskbar Strip -->
+  <rect x="24" y="466" width="852" height="34" rx="8" fill="#111827" stroke="#1E293B" stroke-width="1"/>
+  <rect x="36" y="473" width="144" height="20" rx="5" fill="#1E3A8A"/>
+  <text x="108" y="487" fill="#DBEAFE" font-size="10.5" font-weight="600" text-anchor="middle">Antigravity (Active)</text>
+  <rect x="190" y="473" width="184" height="20" rx="5" fill="#1E293B"/>
+  <text x="282" y="487" fill="#94A3B8" font-size="10.5" text-anchor="middle">Target App (HWND_BOTTOM)</text>
+  <text x="862" y="487" fill="#64748B" font-size="10.5" text-anchor="end" class="mono">MCP: 10 tools | Windows x64 | MIT</text>
+</svg>
