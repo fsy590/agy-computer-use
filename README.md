@@ -91,6 +91,25 @@ npm run build:overlay
 
 ---
 
+## Token & Quota Efficiency
+
+Unlike traditional screenshot-loop Computer Use tools that upload a full-resolution image on every click, `agy-computer-use` is engineered to keep Antigravity quota and token usage low by default:
+
+| Mode / State | Typical Overhead | Why |
+| :--- | :---: | :--- |
+| **Idle (Installed, Not Called)** | Negligible | Only eager tool schemas and concise routing rules sit in context (`desktop_batch` / `browser_batch` stay lazy-loaded). |
+| **Default Desktop (`mode="tree"` + `filter` + `showDiff` + `desktop_batch`)** | **Very Low** (~300–1,500 tokens/turn) | Pure text UIA deltas with zero images; batching multi-step clicks/typing into a single turn cuts round-trip token overhead by **5–10×** compared to vision-only loops. |
+| **Isolated Playwright (`browser_observe` ARIA `[eN]` + `browser_batch`)** | **Low** (~500–2,000 tokens/turn) | Compact ARIA accessibility tree with indexed `[eN]` refs and no inline screenshots by default. |
+| **Visual / SoM (`mode="screenshot"` or `som: true` with `includeInlineImage: true`)** | **Medium–High** | Vision tokens + potential prompt-cache invalidation in long (>150k-token) sessions. Keep `includeInlineImage: false` (default) and inspect saved PNGs only when UIA/ARIA text is insufficient. |
+
+### Built-In Quota-Saving Guardrails
+- **Text-first observation**: Always query `desktop_observe(mode="tree", filter=..., showDiff=true)` before falling back to screenshots or Set-of-Marks (`som: true`).
+- **No inline image spam**: `includeInlineImage` defaults to `false`; screenshots write to disk and are automatically pruned.
+- **Single-turn batching**: Group repetitive desktop/browser actions into `desktop_batch` / `browser_batch` to minimize turn count.
+- **Smart routing**: Use Antigravity's built-in `flash` browser subagent for casual web browsing, and reserve `agy-computer-use` for Windows native desktop apps, zero-focus-steal background automation, and deterministic desktop+browser workflows.
+
+---
+
 ## MCP Tools Overview (10 Tools)
 
 | Category | Tools | Highlights |

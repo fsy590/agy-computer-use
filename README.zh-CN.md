@@ -91,6 +91,25 @@ npm run build:overlay
 
 ---
 
+## 额度与 Token 消耗说明
+
+与传统“每点一下就传一张高清截屏”的纯视觉 Computer Use 工具不同，`agy-computer-use` 在设计上默认以**低 Token、低额度消耗**为目标：
+
+| 使用状态 / 模式 | 典型消耗水平 | 原因说明 |
+| :--- | :---: | :--- |
+| **待机（已安装未调用）** | 几乎为零 | 仅在上下文加载少量常用工具声明与精简规则（`desktop_batch` / `browser_batch` 为按需懒加载）。 |
+| **默认桌面模式（`mode="tree"` + `filter` + `showDiff` + `desktop_batch`）** | **极低**（约 300～1,500 tokens/轮） | 全程走纯文本 UIA 增量树，**不传截图**；配合批处理把多步点击/输入合并为 1 轮，相比纯截图循环**节省 5～10 倍以上**额度。 |
+| **隔离浏览器模式（`browser_observe` ARIA `[eN]` + `browser_batch`）** | **低**（约 500～2,000 tokens/轮） | 提取精简的 ARIA 无障碍结构与 `[eN]` 编号，默认不附带内联图片。 |
+| **视觉 / SoM 模式（`mode="screenshot"` 或 `som: true` 且 `includeInlineImage: true`）** | **中高** | 图片会额外占用视觉 Token，且在超长会话（>150k tokens）中容易导致提示词缓存失效；因此默认 `includeInlineImage: false`，仅在 UIA/ARIA 文本不足时按需查看落盘截图。 |
+
+### 内置省额度最佳实践
+- **文本树优先**：优先用 `desktop_observe(mode="tree", filter=..., showDiff=true)` 增量观察，避免动辄整窗截屏。
+- **拒绝内联图刷屏**：`includeInlineImage` 默认关闭，截屏仅保存路径并自动清理旧图，不撑爆主对话上下文。
+- **多步合批执行**：连续点击/输入尽量打包进 `desktop_batch` 或 `browser_batch`，大幅减少多轮往返开销。
+- **按场景分工**：日常纯看网页优先走 Antigravity 内置 `flash` 浏览器子代理；需要操控 Windows 本地软件、后台不切屏干活或桌面+浏览器联动时，再调用 `agy-computer-use`。
+
+---
+
 ## 10 个 MCP 工具一览
 
 | 分类 | 工具名 | 核心能力 |
